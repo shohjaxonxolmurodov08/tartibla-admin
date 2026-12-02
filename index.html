@@ -1,0 +1,222 @@
+<!doctype html>
+<html lang="uz">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Tartibla Admin</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0B0D14; --surface: #141824; --surface2: #1B2030; --border: #252B3D;
+    --text: #F2F4FA; --muted: #8B93A7; --faint: #5A6278;
+    --accent: #7C83FF; --accent2: #A78BFA; --accent-soft: rgba(124,131,255,.14);
+    --sun: #FFC857; --ok: #34D399; --ok-soft: rgba(52,211,153,.14); --danger: #F87171;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--text); font-family: Inter, system-ui, sans-serif; font-size: 14px; line-height: 1.45; }
+  [hidden] { display: none !important; }
+  button, input, select { font: inherit; color: inherit; }
+  button { cursor: pointer; }
+  .wrap { max-width: 1180px; margin: 0 auto; padding: 0 16px 48px; }
+
+  /* login */
+  #login { min-height: 100vh; display: grid; place-items: center; padding: 16px;
+    background: radial-gradient(600px 300px at 50% 0%, rgba(124,131,255,.25), transparent); }
+  .login-card { width: 100%; max-width: 380px; background: var(--surface); border: 1px solid var(--border); border-radius: 24px; padding: 32px 24px; text-align: center; display: grid; gap: 14px; }
+  .logo { width: 64px; height: 64px; border-radius: 18px; margin: 0 auto; display: grid; place-items: center; background: linear-gradient(160deg, #181B2C, #0B0D14); border: 1px solid var(--border); position: relative; overflow: hidden; }
+  .logo .t-bar { position: absolute; left: 14px; right: 14px; top: 25px; height: 7px; border-radius: 4px; background: linear-gradient(var(--accent), var(--accent2)); }
+  .logo .t-stem { position: absolute; left: 28.5px; width: 7px; top: 25px; bottom: 13px; border-radius: 4px; background: linear-gradient(var(--accent), var(--accent2)); }
+  .logo .sun { position: absolute; width: 15px; height: 15px; border-radius: 50%; background: var(--sun); right: 13px; top: 17px; box-shadow: 0 0 14px rgba(255,200,87,.6); }
+  h1 { margin: 0; font-size: 22px; } h2 { margin: 0 0 12px; font-size: 16px; }
+  .muted { color: var(--muted); } .faint { color: var(--faint); } .small { font-size: 12px; }
+  .btn { border: 1px solid var(--border); background: var(--surface2); border-radius: 12px; padding: 10px 14px; font-weight: 600; }
+  .btn:hover { border-color: var(--accent); }
+  .btn.primary { background: linear-gradient(135deg, var(--accent), var(--accent2)); border: 0; color: #fff; }
+  .btn.sm { padding: 6px 10px; font-size: 12px; border-radius: 9px; }
+  .btn.danger { color: var(--danger); }
+  .btn.google { display: flex; align-items: center; justify-content: center; gap: 10px; width: 100%; padding: 13px; background: #fff; color: #1b1f2a; border: 0; }
+  .login-form { display: grid; gap: 12px; text-align: left; }
+  .login-form label { display: grid; gap: 6px; color: var(--muted); font-size: 12px; font-weight: 600; }
+  .login-form .input { width: 100%; color: var(--text); font-size: 16px; }
+  .login-form .btn.primary { padding: 13px; }
+  .link { border: 0; background: none; color: var(--accent2); font-size: 13px; padding: 4px; }
+  .err { color: var(--danger); font-size: 13px; }
+  .err.info { color: var(--ok); }
+  .demo-badge { display: inline-block; background: rgba(255,200,87,.14); color: var(--sun); border-radius: 99px; padding: 4px 10px; font-size: 12px; font-weight: 600; }
+
+  /* app */
+  header { position: sticky; top: 0; z-index: 5; background: rgba(11,13,20,.85); backdrop-filter: blur(10px); border-bottom: 1px solid var(--border); }
+  .bar { max-width: 1180px; margin: 0 auto; padding: 12px 16px; display: flex; align-items: center; gap: 14px; flex-wrap: wrap; }
+  .brand { display: flex; align-items: center; gap: 10px; font-weight: 800; font-size: 16px; }
+  .brand .logo { width: 32px; height: 32px; border-radius: 9px; margin: 0; }
+  .brand .logo .t-bar { left: 7px; right: 7px; top: 12px; height: 4px; } .brand .logo .t-stem { left: 14px; width: 4px; top: 12px; bottom: 6px; } .brand .logo .sun { width: 8px; height: 8px; right: 6px; top: 8px; }
+  nav { display: flex; gap: 4px; background: var(--surface); border: 1px solid var(--border); padding: 4px; border-radius: 12px; }
+  nav button { border: 0; background: none; padding: 7px 14px; border-radius: 9px; color: var(--muted); font-weight: 600; }
+  nav button.on { background: var(--surface2); color: var(--text); }
+  .spacer { flex: 1; }
+  .who { color: var(--muted); font-size: 13px; }
+
+  .grid { display: grid; gap: 12px; }
+  .tiles { grid-template-columns: repeat(3, minmax(0,1fr)); margin: 18px 0; }
+  .tile { background: var(--surface); border: 1px solid var(--border); border-radius: 18px; padding: 16px; }
+  .tile .lbl { color: var(--muted); font-size: 12px; font-weight: 600; }
+  .tile .val { font-size: 30px; font-weight: 800; margin-top: 4px; }
+  .tile .sub { color: var(--faint); font-size: 12px; }
+  .card { background: var(--surface); border: 1px solid var(--border); border-radius: 18px; padding: 18px; }
+  .two { grid-template-columns: 2fr 1fr; }
+  .three { grid-template-columns: repeat(3, minmax(0,1fr)); }
+  .chart { width: 100%; height: 200px; }
+  .bars-list { display: grid; gap: 10px; }
+  .bl-row { display: grid; grid-template-columns: 120px 1fr 44px; gap: 10px; align-items: center; font-size: 13px; }
+  .bl-track { height: 8px; background: var(--surface2); border-radius: 99px; overflow: hidden; }
+  .bl-fill { height: 100%; background: linear-gradient(90deg, var(--accent), var(--accent2)); border-radius: 99px; }
+
+  .toolbar { display: flex; gap: 10px; align-items: center; margin: 18px 0 12px; flex-wrap: wrap; }
+  .input { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 10px 12px; min-width: 0; }
+  .input:focus { outline: 2px solid var(--accent); outline-offset: -1px; }
+  .table-wrap { overflow-x: auto; border: 1px solid var(--border); border-radius: 18px; background: var(--surface); }
+  table { width: 100%; border-collapse: collapse; min-width: 760px; }
+  th, td { text-align: left; padding: 11px 14px; border-bottom: 1px solid var(--border); white-space: nowrap; }
+  th { color: var(--faint); font-size: 11px; text-transform: uppercase; letter-spacing: .6px; font-weight: 700; background: var(--surface2); }
+  tr:last-child td { border-bottom: 0; }
+  td .name { font-weight: 600; } td .email { color: var(--muted); font-size: 12px; }
+  .pill { display: inline-block; padding: 3px 9px; border-radius: 99px; font-size: 12px; font-weight: 600; background: var(--surface2); color: var(--muted); }
+  .pill.apple { color: #fff; } .pill.google { color: #8ab4f8; } .pill.code { background: var(--accent-soft); color: var(--accent); }
+  .pill.ok { background: var(--ok-soft); color: var(--ok); } .pill.off { color: var(--faint); }
+  .empty { padding: 28px; text-align: center; color: var(--faint); }
+
+  .form { display: grid; grid-template-columns: 1.1fr 1.3fr 1.2fr .8fr auto; gap: 10px; align-items: end; }
+  .form label { display: grid; gap: 6px; color: var(--muted); font-size: 12px; font-weight: 600; }
+  .note { margin-top: 10px; color: var(--faint); font-size: 12px; }
+  .toast { position: fixed; bottom: 18px; left: 50%; transform: translateX(-50%); background: var(--text); color: var(--bg); padding: 10px 16px; border-radius: 12px; font-weight: 600; z-index: 20; }
+
+  @media (max-width: 860px) {
+    .tiles { grid-template-columns: repeat(2, minmax(0,1fr)); }
+    .two, .three { grid-template-columns: 1fr; }
+    .form { grid-template-columns: 1fr 1fr; }
+    .who { display: none; }
+  }
+</style>
+</head>
+<body>
+
+<!-- KIRISH -->
+<section id="login" hidden>
+  <div class="login-card">
+    <div class="logo"><span class="sun"></span><span class="t-bar"></span><span class="t-stem"></span></div>
+    <h1>Tartibla Admin</h1>
+    <p class="muted" style="margin:0">Faqat ruxsat berilgan hisob bilan kirish mumkin.</p>
+    <form id="loginForm" class="login-form">
+      <label>Email<input class="input" id="loginEmail" type="email" autocomplete="username" required></label>
+      <label>Parol<input class="input" id="loginPass" type="password" autocomplete="current-password" required></label>
+      <button class="btn primary" id="loginBtn" type="submit">Kirish</button>
+      <button class="link" id="resetBtn" type="button">Parol o‘rnatish yoki tiklash</button>
+    </form>
+    <form id="newPassForm" class="login-form" hidden>
+      <label>Yangi parol (kamida 10 ta belgi)<input class="input" id="newPass" type="password" autocomplete="new-password" minlength="10" required></label>
+      <button class="btn primary" type="submit">Parolni saqlash</button>
+    </form>
+    <button id="googleBtn" class="btn google">
+      <svg width="18" height="18" viewBox="0 0 48 48"><path fill="#FFC107" d="M43.6 20.5H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 12.9 4 4 12.9 4 24s8.9 20 20 20 20-8.9 20-20c0-1.3-.1-2.4-.4-3.5z"/><path fill="#FF3D00" d="M6.3 14.7l6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-8l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.5H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C37 39.2 44 34 44 24c0-1.3-.1-2.4-.4-3.5z"/></svg>
+      Google bilan kirish
+    </button>
+    <p id="loginErr" class="err" hidden></p>
+  </div>
+</section>
+
+<!-- PANEL -->
+<section id="app" hidden>
+  <header>
+    <div class="bar">
+      <div class="brand"><div class="logo"><span class="sun"></span><span class="t-bar"></span><span class="t-stem"></span></div>Tartibla Admin</div>
+      <nav>
+        <button data-tab="overview" class="on">Umumiy</button>
+        <button data-tab="users">Foydalanuvchilar</button>
+        <button data-tab="promo">Promo kodlar</button>
+      </nav>
+      <span id="demoBadge" class="demo-badge" hidden>DEMO — soxta ma'lumotlar</span>
+      <span class="spacer"></span>
+      <span id="who" class="who"></span>
+      <span id="updated" class="faint small"></span>
+      <button id="refresh" class="btn sm">Yangilash</button>
+      <button id="logout" class="btn sm">Chiqish</button>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <!-- UMUMIY -->
+    <div id="tab-overview">
+      <div class="grid tiles">
+        <div class="tile"><div class="lbl">Jami foydalanuvchilar</div><div class="val" id="kTotal">0</div><div class="sub" id="kTotalSub"></div></div>
+        <div class="tile"><div class="lbl">Bugun qo'shildi</div><div class="val" id="kToday">0</div><div class="sub" id="kWeek"></div></div>
+        <div class="tile"><div class="lbl">Bugun ilovaga kirdi</div><div class="val" id="kActiveToday">0</div><div class="sub" id="kActiveTodaySub"></div></div>
+        <div class="tile"><div class="lbl">Bir kundan keyin qaytgan</div><div class="val" id="kReturn">0%</div><div class="sub" id="kReturnSub"></div></div>
+        <div class="tile"><div class="lbl">Faol (7 kun)</div><div class="val" id="kActive">0</div><div class="sub" id="kActiveSub"></div></div>
+        <div class="tile"><div class="lbl">Promo kod orqali</div><div class="val" id="kPromo">0</div><div class="sub" id="kPromoSub"></div></div>
+      </div>
+      <div class="grid two">
+        <div class="card">
+          <h2>Yangi foydalanuvchilar · so'nggi 30 kun</h2>
+          <svg id="chart" class="chart" role="img" aria-label="Kunlik yangi foydalanuvchilar"></svg>
+        </div>
+        <div class="card">
+          <h2>Bugun qo‘shilganlar</h2>
+          <div id="todayList" class="bars-list"></div>
+        </div>
+      </div>
+      <div class="grid three" style="margin-top:12px">
+        <div class="card"><h2>Eng yaxshi blogerlar</h2><div id="topBloggers" class="bars-list"></div></div>
+        <div class="card"><h2>Telefon turi</h2><div id="platforms" class="bars-list"></div></div>
+        <div class="card"><h2>Ilova versiyasi</h2><div id="versions" class="bars-list"></div></div>
+        <div class="card"><h2>Maqsadlar</h2><div id="goals" class="bars-list"></div></div>
+        <div class="card"><h2>Budilnik missiyasi</h2><div id="missions" class="bars-list"></div></div>
+        <div class="card"><h2>Ko‘p vaqt oladigan ilovalar</h2><div id="distractions" class="bars-list"></div></div>
+        <div class="card"><h2>Kirish usuli va uyg'onish</h2><div id="providers" class="bars-list"></div><p class="note" id="avgWake"></p></div>
+      </div>
+    </div>
+
+    <!-- FOYDALANUVCHILAR -->
+    <div id="tab-users" hidden>
+      <div class="toolbar">
+        <input id="search" class="input" placeholder="Ism, email yoki promo kod bo'yicha qidirish" style="flex:1;min-width:220px">
+        <select id="filterPromo" class="input"><option value="">Barcha promo kodlar</option></select>
+        <span class="muted small" id="usersCount"></span>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Foydalanuvchi</th><th>Kirish</th><th>Telefon</th><th>Promo kod</th><th>Ro'yxatdan o'tgan</th><th>Oxirgi faollik</th><th>Uyg'onish</th><th>Pro</th><th></th></tr></thead>
+          <tbody id="usersBody"></tbody>
+        </table>
+      </div>
+      <p class="note">“Pro” hozircha kerak emas (ilova bepul). Keyin to'lov yoqilganda Telegram/Click orqali to'laganlarga shu yerdan qo'lda Pro beriladi.</p>
+    </div>
+
+    <!-- PROMO KODLAR -->
+    <div id="tab-promo" hidden>
+      <div class="card" style="margin-top:18px">
+        <h2>Yangi promo kod</h2>
+        <form id="promoForm" class="form">
+          <label>Kod<input class="input" name="code" required maxlength="24" placeholder="NODIR20" style="text-transform:uppercase"></label>
+          <label>Bloger<input class="input" name="blogger" required placeholder="Nodir Karimov"></label>
+          <label>Telegram<input class="input" name="telegram" placeholder="@nodir_blog"></label>
+          <label>Komissiya, %<input class="input" name="commission" type="number" min="0" max="100" step="0.5" value="20"></label>
+          <button class="btn primary" type="submit">Qo'shish</button>
+        </form>
+        <p class="note">Bloger kodini reklamada aytadi. Foydalanuvchi uni ilovaning tanishuv savollarida kiritadi va shu bloger hisobiga yoziladi. Komissiya foizi to'lovlar yoqilganda hisoblanadi.</p>
+      </div>
+      <div class="table-wrap" style="margin-top:12px">
+        <table>
+          <thead><tr><th>Kod</th><th>Bloger</th><th>Telegram</th><th>Komissiya</th><th>Jami kelgan</th><th>So'nggi 7 kun</th><th>So'nggi 30 kun</th><th>Faol (7 kun)</th><th>Holat</th><th></th></tr></thead>
+          <tbody id="promoBody"></tbody>
+        </table>
+      </div>
+    </div>
+  </main>
+</section>
+
+<div id="toast" class="toast" hidden></div>
+<script type="module" src="admin.js"></script>
+</body>
+</html>
